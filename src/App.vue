@@ -1,30 +1,39 @@
-<script setup>
-import HelloWorld from './components/HelloWorld.vue'
-</script>
+<script setup></script>
 
 <template>
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="/vite.svg" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://vuejs.org/" target="_blank">
-      <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
-    </a>
-  </div>
-  <HelloWorld msg="Vite + Vue" />
-</template>
+  <div class="page">
+    <header class="header">
+      <h1>Course Search</h1>
+      <p class="sub">Vue 3 demo: search + filter + modal (props/emits) + computed/watch</p>
+    </header>
 
-<style scoped>
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #42b883aa);
-}
-</style>
+    <FiltersBar
+      v-model:keyword="keyword"
+      v-model:faculty="faculty"
+      :faculties="faculties"
+      @clear="clearAll"
+    />
+
+    <div
+      v-if="loading"
+      class="state"
+    >
+      Loading courses...
+    </div>
+    <div
+      v-else-if="error"
+      class="state error"
+    >
+      {{ error }}
+    </div>
+
+    <div class="grid">
+      <CourseCard
+        v-for="c in filteredCourses"
+        :key="c.id"
+        :course="c"
+        @open="selected = c"
+      />
+    </div>
+  </div>
+</template>
